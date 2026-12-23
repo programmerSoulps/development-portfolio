@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Development Portfolio</title>
+<meta name="description" content="Development portfolio for mobile, web and full-stack applications." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* Violet accent #6d23b6 on a dark theme */
+:root {
+  --sky-50: #17121f;
+  --sky-100: #211a2e;
+  --sky-200: #2e2442;
+  --sky-300: #c084fc;
+  --sky-500: #a855f7;
+  --sky-600: #c084fc;
+  --sky-700: #d8b4fe;
+  --navy: #f5f2fb;
+  --ink: #d9d1e6;
+  --muted: #a197b3;
+  --surface: #17121f;
+  --line: #2e2442;
+  --blend: linear-gradient(120deg, #7e3ccb 0%, #a855f7 55%, #d8b4fe 100%);
+  --display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --radius: 22px;
+  --shadow: 0 18px 40px -22px rgba(168, 85, 247, 0.4);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: radial-gradient(circle at 85% -5%, #2a1450 0%, transparent 42%), linear-gradient(180deg, #0d0a14 0%, #120e1b 55%, #0a0812 100%);
+  min-height: 100vh;
+}
+img { max-width: 100%; }
+a { color: var(--sky-700); }
+h1, h2, h3 { font-family: var(--display); color: var(--navy); line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+.site-shell { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+:focus-visible { outline: 3px solid var(--sky-300); outline-offset: 3px; border-radius: 8px; }
+
+/* Navigation */
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 16px 0;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled { border-bottom-color: transparent; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); font-family: var(--display); font-weight: 700; }
+.brand-mark {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: var(--blend); color: #fff; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.02em;
+  box-shadow: 0 8px 18px -8px rgba(168, 85, 247, 0.6);
+}
+.nav-links { display: flex; align-items: center; gap: 26px; }
+.nav-links a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: 0.95rem; position: relative; padding: 4px 0; }
+.nav-links a:hover { color: #d8b4fe; }
+.nav-links a:not(.nav-contact)::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px;
+  background: var(--blend); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+}
+.nav-links a:not(.nav-contact):hover::after { transform: scaleX(1); }
+.nav-contact {
+  padding: 10px 18px; border-radius: 999px;
+  background: var(--blend); color: #fff !important;
+  box-shadow: 0 10px 22px -10px rgba(168, 85, 247, 0.6);
+}
+.nav-contact:hover { filter: brightness(1.08); }
+.menu-button { display: none; background: none; border: 0; padding: 10px; cursor: pointer; }
+.menu-button span { display: block; width: 22px; height: 2px; background: var(--navy); margin: 5px 0; border-radius: 2px; }
+
+/* Buttons */
+.button {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 24px; border-radius: 999px;
+  font-weight: 600; text-decoration: none; border: 2px solid transparent;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--blend); color: #fff; box-shadow: 0 14px 28px -14px rgba(168, 85, 247, 0.7); }
+.button-primary:hover { filter: brightness(1.08); box-shadow: 0 18px 34px -14px rgba(168, 85, 247, 0.9); }
+.button-secondary { background: #17121f; color: #e6dcf7; border-color: #3a2d55; }
+.button-secondary:hover { border-color: #a855f7; }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center;
+  padding: 72px 0 96px;
+}
+.hero-copy > * { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.hero-copy > :nth-child(1) { animation-delay: 0s; }
+.hero-copy > :nth-child(2) { animation-delay: 0.12s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.24s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.36s; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 14px; border-radius: 999px;
+  background: #2a1f3d; color: #d8b4fe;
+  font-size: 0.85rem; font-weight: 600; margin: 0 0 22px;
+}
+.eyebrow span { width: 8px; height: 8px; border-radius: 50%; background: #c084fc; box-shadow: 0 0 0 4px rgba(192, 132, 252, 0.2); animation: ping 2s ease-in-out infinite; }
+.hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+.hero h1 em {
+  font-style: normal; background: var(--blend); background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 6s linear infinite;
+}
+.hero-text { margin-top: 22px; font-size: 1.12rem; color: var(--muted); max-width: 34em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+
+.hero-art { position: relative; min-height: 420px; }
+.hero-art::before {
+  content: ""; position: absolute; inset: -40px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.2), transparent 65%); pointer-events: none;
+}
+.orb { position: absolute; border-radius: 50%; filter: blur(2px); }
+.orb-one { width: 300px; height: 300px; right: -20px; top: -30px; background: radial-gradient(circle at 30% 30%, #7e3ccb, #3b1d66 60%, transparent 72%); opacity: 0.7; animation: drift 12s ease-in-out infinite; }
+.orb-two { width: 180px; height: 180px; left: -10px; bottom: 10px; background: radial-gradient(circle at 40% 40%, #4c1d95, #17121f 70%, transparent 74%); opacity: 0.7; animation: drift 15s ease-in-out -4s infinite reverse; }
+.code-card {
+  position: absolute; left: 6%; top: 60px; width: 78%;
+  background: #0a0712; border: 1px solid #2e2442; color: #d9d1e6; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  animation: rise 0.9s 0.2s backwards, float 7s ease-in-out 1.1s infinite;
+}
+.code-card-top { display: flex; align-items: center; gap: 7px; padding: 14px 18px; background: #140f1f; font-size: 0.8rem; color: #8e84a3; }
+.code-card-top span { width: 11px; height: 11px; border-radius: 50%; background: #3b2d55; }
+.code-card-top span:nth-child(1) { background: #fb7185; }
+.code-card-top span:nth-child(2) { background: #fbbf24; }
+.code-card-top span:nth-child(3) { background: #4ade80; }
+.code-card-top small { margin-left: auto; font-family: ui-monospace, Menlo, monospace; }
+.code-card pre { margin: 0; padding: 22px 22px 26px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; line-height: 1.75; overflow-x: auto; color: #d9d1e6; }
+.code-card b { color: #d8b4fe; font-weight: 600; }
+.stat-card {
+  position: absolute; right: 0; bottom: 20px;
+  background: #17121f; border-radius: 18px; padding: 18px 22px;
+  box-shadow: var(--shadow); border: 1px solid #2e2442;
+  animation: float 6s ease-in-out 1s infinite;
+}
+.stat-card strong {
+  display: block; font-family: var(--display); font-size: 2.2rem; line-height: 1;
+  background: var(--blend); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat-card span { font-size: 0.9rem; color: var(--muted); }
+
+/* Sections */
+.section { padding: 96px 0; }
+.section-heading { max-width: 640px; margin-bottom: 48px; }
+.section-kicker {
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #d8b4fe; margin-bottom: 14px; display: flex; align-items: center;
+}
+.section-kicker::before {
+  content: ""; display: inline-block; width: 28px; height: 2px; margin-right: 12px;
+  background: var(--blend); border-radius: 2px;
+}
+.section-heading h2, .about h2, .contact h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 800; letter-spacing: -0.015em; }
+
+/* Shared cards */
+.card-surface {
+  background: #17121f; border: 1px solid #2e2442;
+}
+
+/* My services and deployment */
+.services { padding-top: 96px; padding-bottom: 40px; }
+.services-intro { margin-top: 16px; color: var(--muted); font-size: 1.05rem; }
+.services-grid { grid-template-columns: repeat(3, 1fr); }
+
+/* About */
+.about { background: linear-gradient(180deg, transparent, #120e1b 40%, #120e1b); }
+.about .section-heading { margin-bottom: 0; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 44px; }
+.about-grid p {
+  padding: 28px; border-radius: var(--radius); background: #17121f;
+  border: 1px solid #2e2442; color: var(--ink); font-size: 1.05rem;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.about-grid p:hover { transform: translateY(-4px); border-color: #a855f7; }
+
+/* Projects */
+.projects-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; max-width: none; }
+.projects-heading > a { font-weight: 600; text-decoration: none; color: #d8b4fe; white-space: nowrap; }
+.projects-heading > a:hover { text-decoration: underline; }
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.project-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: #17121f; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid #2e2442;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.project-grid .project-card:nth-child(1) { animation-delay: 0.05s; }
+.project-grid .project-card:nth-child(2) { animation-delay: 0.12s; }
+.project-grid .project-card:nth-child(3) { animation-delay: 0.19s; }
+.project-grid .project-card:nth-child(4) { animation-delay: 0.26s; }
+.project-grid .project-card:nth-child(5) { animation-delay: 0.33s; }
+.project-grid .project-card:nth-child(6) { animation-delay: 0.4s; }
+.project-card:hover { transform: translateY(-6px); border-color: #7e3ccb; box-shadow: 0 26px 50px -24px rgba(168, 85, 247, 0.35); }
+.project-card:hover .project-info h3 { color: #d8b4fe; }
+.project-featured { grid-column: span 2; }
+.project-preview {
+  position: relative; height: 230px; overflow: hidden;
+  background: linear-gradient(160deg, #2a1450 0%, #3b1d66 55%, #4c1d95 100%);
+  transition: filter 0.3s ease;
+}
+.project-preview::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px); background-size: 16px 16px;
+}
+.project-card:hover .project-preview { filter: brightness(1.12); }
+.project-featured .project-preview { height: 290px; }
+.project-info { padding: 22px 24px 26px; }
+.project-info p { font-size: 0.82rem; font-weight: 600; color: #d8b4fe; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.project-info h3 { font-size: 1.45rem; font-weight: 800; transition: color 0.3s ease; }
+.project-info span { display: block; margin-top: 8px; font-size: 0.92rem; color: var(--muted); }
+
+/* Phone mockup */
+.phone {
+  position: absolute; width: 150px; height: 260px; border-radius: 26px;
+  background: #17121f; border: 6px solid #07050b; box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.phone-one { left: 50%; top: 40px; transform: translateX(-50%); animation: float 6s ease-in-out infinite; }
+.phone-bar { height: 18px; background: #07050b; width: 50%; margin: 0 auto; border-radius: 0 0 10px 10px; }
+.phone-content { padding: 14px; display: grid; gap: 10px; }
+.mock-avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--blend); }
+.mock-line { display: block; height: 10px; border-radius: 6px; background: #2e2442; }
+.mock-line.short { width: 60%; }
+.mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mock-grid i { display: block; height: 52px; border-radius: 12px; background: #2e2442; }
+.mock-grid i:nth-child(even) { background: #6d23b6; opacity: 0.9; }
+
+/* Dashboard (Ayanx) */
+.dashboard {
+  position: absolute; inset: 28px 24px 0; display: flex;
+  background: #17121f; border: 1px solid #2e2442; border-radius: 16px 16px 0 0; overflow: hidden;
+  box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.6);
+}
+.dashboard-sidebar { width: 22%; background: #0a0712; }
+.dashboard-main { flex: 1; padding: 18px; display: grid; gap: 12px; align-content: start; }
+.dashboard-main span { display: block; height: 12px; border-radius: 6px; background: #2e2442; }
+.dashboard-main span:first-child { width: 55%; background: var(--blend); }
+.chart {
+  height: 120px; border-radius: 12px; margin-top: 8px;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.3), rgba(168, 85, 247, 0)), repeating-linear-gradient(90deg, transparent 0 28px, #2e2442 28px 29px);
+  border-bottom: 3px solid #a855f7;
+}
+
+/* Farm Fresh */
+.leaf { position: absolute; width: 90px; height: 60px; border-radius: 0 80px 0 80px; background: #6d23b6; opacity: 0.6; animation: drift 9s ease-in-out infinite; }
+.leaf-one { left: 14%; top: 26px; transform: rotate(-18deg); }
+.leaf-two { right: 12%; bottom: 30px; transform: rotate(24deg); background: #a855f7; animation: drift 11s ease-in-out -3s infinite reverse; }
+.product-card {
+  position: absolute; left: 50%; top: 42px; transform: translateX(-50%);
+  width: 180px; background: #17121f; border: 1px solid #2e2442; border-radius: 18px; padding: 12px; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.6);
+}
+.product-image {
+  height: 110px; border-radius: 12px; margin-bottom: 12px;
+  background: radial-gradient(circle at 50% 40%, #3b1d66 0 25%, #7e3ccb 26% 55%, #17121f 56%);
+  border: 1px solid #2e2442;
+}
+.product-card span { display: block; height: 10px; width: 70%; border-radius: 6px; background: #2e2442; }
+.product-card strong { display: block; margin-top: 10px; font-family: var(--display); color: #d8b4fe; font-size: 1.1rem; }
+
+/* Joyfolks */
+.social-orb {
+  position: absolute; width: 170px; height: 170px; border-radius: 50%; left: 50%; top: -20px; transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 35%, #c084fc, #7e3ccb 60%, #3b1d66); opacity: 0.85; animation: drift 10s ease-in-out infinite;
+}
+.social-card {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+  width: 200px; background: #17121f; border: 1px solid #2e2442; border-radius: 18px; padding: 14px; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.6);
+}
+.social-card i { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: #a855f7; margin-right: 6px; }
+.social-card i:nth-child(2) { background: #7e3ccb; }
+.social-card i:nth-child(3) { background: #f5f2fb; }
+.social-card div { height: 60px; margin-top: 10px; border-radius: 12px; background: linear-gradient(135deg, #2a1f3d, #3b2d55); }
+
+/* Datecetera */
+.date-card {
+  position: absolute; left: 50%; top: 32px; transform: translateX(-50%);
+  width: 190px; background: #17121f; border: 1px solid #2e2442; border-radius: 20px; padding: 10px; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.6);
+}
+.date-photo { height: 120px; border-radius: 14px; background: var(--blend); }
+.date-lines { padding: 14px 4px 10px; display: grid; gap: 8px; }
+.date-lines span { display: block; height: 9px; border-radius: 6px; background: #2e2442; }
+.date-lines span:last-child { width: 55%; }
+.date-actions { display: flex; justify-content: center; gap: 12px; padding-bottom: 6px; }
+.date-actions i { width: 30px; height: 30px; border-radius: 50%; background: #2e2442; }
+.date-actions i:nth-child(2) { background: #a855f7; }
+
+/* Leadeezy */
+.crm {
+  position: absolute; left: 50%; top: 34px; transform: translateX(-50%);
+  width: 250px; background: #17121f; border: 1px solid #2e2442; border-radius: 18px; padding: 16px; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.6);
+}
+.crm-head { display: flex; gap: 6px; margin-bottom: 12px; }
+.crm-head i { flex: 1; height: 10px; border-radius: 6px; background: #2e2442; }
+.crm-row { display: grid; grid-template-columns: 26px 1fr 1fr; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid #2e2442; }
+.crm-row b { width: 26px; height: 26px; border-radius: 50%; background: var(--blend); }
+.crm-row span { height: 9px; border-radius: 6px; background: #2e2442; }
+
+/* Shipped apps list */
+.shipped { padding-top: 40px; padding-bottom: 40px; }
+.shipped-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.shipped-list li {
+  padding: 14px 24px; border-radius: 999px; background: #17121f; border: 1px solid #2e2442;
+  color: #f5f2fb; font-family: var(--display); font-weight: 700; font-size: 1rem;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.shipped-list li:hover { border-color: #a855f7; transform: translateY(-3px); box-shadow: 0 14px 28px -16px rgba(168, 85, 247, 0.5); }
+
+/* Skills and service cards */
+.skills { padding-top: 40px; }
+.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.skills-grid article {
+  position: relative; overflow: hidden;
+  padding: 30px 26px; border-radius: var(--radius); background: #17121f; border: 1px solid #2e2442;
+  box-shadow: none;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.skills-grid article:nth-child(2) { animation-delay: 0.08s; }
+.skills-grid article:nth-child(3) { animation-delay: 0.16s; }
+.skills-grid article:nth-child(4) { animation-delay: 0.24s; }
+.skills-grid article::before {
+  content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px;
+  background: var(--blend);
+}
+.skills-grid article:hover { transform: translateY(-6px); border-color: #7e3ccb; box-shadow: 0 22px 44px -24px rgba(168, 85, 247, 0.35); }
+.skills-grid span { display: inline-block; font-family: var(--display); font-weight: 800; color: #d8b4fe; font-size: 0.95rem; }
+.skills-grid h3 { font-size: 1.2rem; font-weight: 800; margin: 14px 0 10px; }
+.skills-grid p { color: var(--muted); font-size: 0.98rem; }
+
+/* Contact */
+.contact {
+  position: relative; overflow: hidden;
+  margin: 0 0 96px; padding: 72px 48px; text-align: center;
+  border-radius: 32px; color: #fff;
+  background: linear-gradient(135deg, #3b1d66 0%, #120e1b 100%);
+  border: 1px solid #2e2442;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+.contact::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.contact > * { position: relative; }
+.contact h2 { color: #ffffff; }
+.contact h2 em { font-style: normal; color: #e9d5ff; }
+.contact .section-kicker { color: #e9d5ff; justify-content: center; }
+.contact .section-kicker::before { background: #e9d5ff; }
+.contact-details { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.contact-details a {
+  display: inline-block; padding: 12px 20px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff; text-decoration: none; font-weight: 600;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.contact-details a:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+.contact-details .whatsapp a { background: #25d366; border-color: #25d366; color: #062e14; }
+.contact-details .whatsapp a:hover { background: #3ee07a; }
+
+/* Footer */
+footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 28px 0 40px; border-top: 1px solid #2e2442; color: var(--muted); font-size: 0.92rem;
+}
+footer .brand { color: var(--navy); }
+footer a { text-decoration: none; color: #d8b4fe; font-weight: 600; }
+footer a:hover { text-decoration: underline; }
+
+/* Motion keyframes */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(12px, -10px) scale(1.05); } }
+@keyframes ping { 0%, 100% { box-shadow: 0 0 0 4px rgba(192, 132, 252, 0.25); } 50% { box-shadow: 0 0 0 10px rgba(192, 132, 252, 0); } }
+@keyframes sheen { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding: 48px 0 72px; }
+  .hero-art { min-height: 380px; max-width: 560px; width: 100%; margin: 0 auto; }
+  .project-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .menu-button { display: block; }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: #120e1b; border-bottom: 1px solid #2e2442;
+    padding: 8px 20px 20px; display: none;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px 0; }
+  .nav-contact { text-align: center; margin-top: 8px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .project-grid { grid-template-columns: 1fr; }
+  .project-featured { grid-column: auto; }
+  .projects-heading { flex-direction: column; align-items: flex-start; }
+  .contact { padding: 56px 24px; border-radius: 24px; }
+}
+@media (max-width: 480px) {
+  .skills-grid, .services-grid { grid-template-columns: 1fr; }
+  .hero-art { min-height: 340px; }
+  .code-card { left: 0; width: 100%; }
+  .stat-card { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *, .project-card, .skills-grid article, .code-card { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="site-shell">
+  <header class="nav" id="top-nav">
+    <a class="brand" href="#top" aria-label="Go to top">
+      <span class="brand-mark">DP</span>
+      <span>Development Portfolio</span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" id="menu">
+      <span></span><span></span>
+    </button>
+    <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#deployment">Deployment</a>
+      <a class="nav-contact" href="#contact">Let's talk</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Available for opportunities</p>
+        <h1 id="hero-title">Building products that feel <em>simple.</em></h1>
+        <p class="hero-text">
+          I'm a Flutter and full-stack developer creating mobile and web experiences
+          with clean architecture and thoughtful interfaces.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="https://github.com/programmerSoulps" target="_blank" rel="noreferrer">GitHub profile</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Developer profile illustration">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="code-card">
+          <div class="code-card-top">
+            <span></span><span></span><span></span>
+            <small>app.dart</small>
+          </div>
+          <pre><code><b>class</b> Developer {
+  <b>final</b> String name = 'Developer';
+  <b>final</b> List skills = [
+    'Flutter',
+    'Firebase',
+    'React',
+  ];
+}</code></pre>
+        </div>
+        <div class="stat-card">
+          <strong>3+</strong>
+          <span>Years of experience</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services section">
+      <div class="section-heading">
+        <p class="section-kicker">01 / My services</p>
+        <h2>Flutter apps for mobile, web and payments.</h2>
+        <p class="services-intro">I build Flutter apps for Android, iOS and web from one codebase, with Firebase, REST APIs and payment gateways wired in.</p>
+      </div>
+      <div class="skills-grid services-grid">
+        <article>
+          <span>01</span>
+          <h3>Android and iOS apps</h3>
+          <p>Production Flutter apps for Google Play and the App Store, with clean architecture and smooth animations.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Flutter web apps</h3>
+          <p>Responsive web apps built with the same Flutter codebase as the mobile version.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Firebase integration</h3>
+          <p>Authentication, Cloud Firestore, Storage, push notifications with Cloud Messaging, and Analytics.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>REST API integration</h3>
+          <p>Fetching and posting data, JSON parsing, auth tokens, retries and clear error handling.</p>
+        </article>
+        <article>
+          <span>05</span>
+          <h3>Payment gateway integration</h3>
+          <p>Payment methods and checkout flows, with payment status handling and confirmation screens.</p>
+        </article>
+        <article>
+          <span>06</span>
+          <h3>State management and releases</h3>
+          <p>GetX, Provider and BLoC for state, plus app store builds and Play Store deployment.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about section">
+      <div class="section-heading">
+        <p class="section-kicker">02 / About</p>
+        <h2>Turning ideas into reliable digital products.</h2>
+      </div>
+      <div class="about-grid">
+        <p>
+          I am a Flutter and Full-Stack Developer with 3 years of professional experience
+          building mobile applications and web platforms. I enjoy taking products from idea
+          to deployment, with a focus on usability, performance, and maintainable code.
+        </p>
+        <p>
+          Based in Bilaspur, Himachal Pradesh, India, I work across Flutter, Firebase,
+          REST API integration, payment gateways, React, Node.js, and MongoDB.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="projects section">
+      <div class="section-heading projects-heading">
+        <div>
+          <p class="section-kicker">03 / Selected work</p>
+          <h2>Projects I've helped bring to life.</h2>
+        </div>
+        <a href="https://github.com/programmerSoulps" target="_blank" rel="noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project-grid">
+        <article class="project-card project-featured">
+          <div class="project-preview">
+            <div class="phone phone-one">
+              <div class="phone-bar"></div>
+              <div class="phone-content">
+                <span class="mock-avatar"></span>
+                <span class="mock-line"></span>
+                <span class="mock-line short"></span>
+                <div class="mock-grid"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <p>Mobile application</p>
+            <h3>Mitsame</h3>
+            <span>Authentication · APIs · Firebase</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-preview">
+            <div class="dashboard">
+              <div class="dashboard-sidebar"></div>
+              <div class="dashboard-main">
+                <span></span><span></span><span></span>
+                <div class="chart"></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <p>Flutter application</p>
+            <h3>Ayanx</h3>
+            <span>Modern UI · Backend integration</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-preview">
+            <div class="leaf leaf-one"></div>
+            <div class="leaf leaf-two"></div>
+            <div class="product-card">
+              <div class="product-image"></div>
+              <span></span><strong>Fresh</strong>
+            </div>
+          </div>
+          <div class="project-info">
+            <p>Mobile commerce</p>
+            <h3>Farm Fresh</h3>
+            <span>Flutter · REST APIs · UX</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-preview">
+            <div class="social-orb"></div>
+            <div class="social-card">
+              <i></i><i></i><i></i>
+              <div></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <p>iOS application</p>
+            <h3>Joyfolks</h3>
+            <span>Flutter · iOS · Interactive UI</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-preview">
+            <div class="date-card">
+              <div class="date-photo"></div>
+              <div class="date-lines"><span></span><span></span></div>
+              <div class="date-actions"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <p>Mobile application</p>
+            <h3>Datecetera</h3>
+            <span>Interactive features · Modern UI</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-preview">
+            <div class="crm">
+              <div class="crm-head"><i></i><i></i><i></i></div>
+              <div class="crm-row"><b></b><span></span><span></span></div>
+              <div class="crm-row"><b></b><span></span><span></span></div>
+              <div class="crm-row"><b></b><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <p>CRM platform</p>
+            <h3>Leadeezy</h3>
+            <span>Lead tracking · Business management</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="shipped" class="shipped section">
+      <div class="section-heading">
+        <p class="section-kicker">Also shipped</p>
+        <h2>More apps I have completed.</h2>
+      </div>
+      <ul class="shipped-list" aria-label="Completed apps">
+        <li>Linkemon</li>
+        <li>Ayanx</li>
+        <li>360 Kart Pro</li>
+        <li>Datecetera</li>
+        <li>Aviator Oasis</li>
+        <li>Qablt</li>
+        <li>Fuzzed</li>
+        <li>KPIGI</li>
+        <li>Areatrek</li>
+        <li>Farm Fresh</li>
+      </ul>
+    </section>
+
+    <section id="skills" class="skills section">
+      <div class="section-heading">
+        <p class="section-kicker">04 / Expertise</p>
+        <h2>Tools I use to ship.</h2>
+      </div>
+      <div class="skills-grid">
+        <article>
+          <span>01</span>
+          <h3>Mobile Development</h3>
+          <p>Flutter, Dart, Android, iOS, GetX, Provider and BLoC.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Backend &amp; APIs</h3>
+          <p>Firebase, REST APIs, Node.js, MongoDB and payment gateways.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Web Development</h3>
+          <p>React.js, responsive interfaces and full-stack web applications.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Delivery</h3>
+          <p>Git, GitHub, app store releases and Google Play deployment.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="deployment" class="services section">
+      <div class="section-heading">
+        <p class="section-kicker">05 / App deployment</p>
+        <h2>From build to store, released cleanly.</h2>
+        <p class="services-intro">Every app I ship goes through signed builds, store review and monitoring after launch.</p>
+      </div>
+      <div class="skills-grid services-grid">
+        <article>
+          <span>01</span>
+          <h3>Android release</h3>
+          <p>Signed app bundles, keystore setup and versioned releases ready for Google Play.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Google Play Console</h3>
+          <p>Store listing, screenshots, privacy policy, internal testing tracks and production rollout.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>iOS release</h3>
+          <p>Certificates, provisioning profiles and archive builds uploaded through Xcode.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>TestFlight and App Store</h3>
+          <p>Beta testing with TestFlight, then App Store Connect submission, review and release.</p>
+        </article>
+        <article>
+          <span>05</span>
+          <h3>Monitoring after launch</h3>
+          <p>Crash and usage tracking with Firebase, followed by quick hotfix releases when needed.</p>
+        </article>
+        <article>
+          <span>06</span>
+          <h3>Web deployment</h3>
+          <p>Flutter web builds hosted on Firebase Hosting or GitHub Pages, with custom domains.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <p class="section-kicker">06 / Contact</p>
+      <h2>Have a project in mind?<br /><em>Let's build it.</em></h2>
+      <ul class="contact-details">
+        <li><a href="https://github.com/programmerSoulps" target="_blank" rel="noreferrer">github.com/programmerSoulps</a></li>
+        <li><a href="mailto:">Email me</a></li>
+        <li class="whatsapp"><a href="https://github.com/programmerSoulps" target="_blank" rel="noreferrer">View GitHub projects</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top"><span class="brand-mark">DP</span><span>Development Portfolio</span></a>
+    <p>© <span id="year"></span> Development Portfolio. All rights reserved.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const nav = document.getElementById("top-nav");
+  const menu = document.getElementById("menu");
+  const links = document.getElementById("nav-links");
+  menu.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    menu.setAttribute("aria-expanded", String(open));
+  });
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    links.classList.remove("open");
+    menu.setAttribute("aria-expanded", "false");
+  }));
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+</script>
+</body>
+</html>
